@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PerfMark Radar Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header: logo + product name -->
+  <header class="header">
+    <img src="icons/icon48.png" alt="PerfMark Radar Pro" class="logo" />
+    <h1 class="title">PerfMark Radar Pro</h1>
+  </header>
+
+  <!-- Tabs: Competitor Research / Website Audit / Tracking Tags -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="research">Competitor Research</button>
+    <button class="tab-btn" data-tab="audit">Website Audit</button>
+    <button class="tab-btn" data-tab="tags">Tracking Tags</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- ===================== TAB: Competitor Research ===================== -->
+    <div class="tab-panel active" id="tab-research">
+
+      <!-- Brand Snapshot: domain, headline, offer, CTA, hook signals -->
+      <section class="card">
+        <h2 class="section-title">Brand Snapshot</h2>
+        <div class="row">
+          <span class="label">Domain</span>
+          <span class="value" id="domain">—</span>
+        </div>
+        <div class="row">
+          <span class="label">Main heading</span>
+          <span class="value" id="headline">—</span>
+        </div>
+        <div class="row">
+          <span class="label">Main offer</span>
+          <span class="value" id="offer">—</span>
+        </div>
+        <div class="row">
+          <span class="label">CTA type</span>
+          <span class="value" id="cta">—</span>
+        </div>
+        <div class="row row-stack">
+          <span class="label">Hook signals</span>
+          <div class="tags" id="hooks">
+            <span class="tag tag-muted">No signals detected</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ad library shortcuts -->
+      <section class="card">
+        <h2 class="section-title">Ad Libraries</h2>
+        <div class="button-grid">
+          <button class="lib-btn" id="btn-google">Google Ads Transparency</button>
+          <button class="lib-btn" id="btn-meta">Meta Ad Library</button>
+          <button class="lib-btn" id="btn-linkedin">LinkedIn Ads</button>
+          <button class="lib-btn" id="btn-tiktok">TikTok Ads Library</button>
+        </div>
+      </section>
+
+      <!-- Keyword Signals: categorized on-page keyword/phrase signals -->
+      <section class="card">
+        <h2 class="section-title">Keyword Signals</h2>
+        <p class="hint">
+          Inferred from visible page text only — not exact paid search keywords.
+        </p>
+        <div id="keyword-groups" class="keyword-groups">
+          <p class="hint">No keyword signals detected.</p>
+        </div>
+      </section>
+
+      <!-- Ideas for My Website: actionable, rule-based suggestions -->
+      <section class="card">
+        <h2 class="section-title">Ideas for My Website</h2>
+        <ul class="idea-list" id="idea-list">
+          <li class="idea-item">Analyzing page…</li>
+        </ul>
+      </section>
+
+      <!-- Screenshot: creative capture tool for competitor research -->
+      <section class="card screenshot-card">
+        <h2 class="section-title">Screenshot</h2>
+
+        <div class="capture-mode-row">
+          <label class="mode-label">
+            <input type="radio" name="capture-mode" value="visible" checked />
+            Visible area
+          </label>
+          <label class="mode-label">
+            <input type="radio" name="capture-mode" value="fullpage" />
+            Full page <span class="beta-tag">basic</span>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button class="action-btn primary-btn" id="btn-capture">📷 Capture</button>
+          <button class="action-btn" id="btn-download" disabled>Download</button>
+          <button class="action-btn" id="btn-copy" disabled>Copy</button>
+          <button class="action-btn" id="btn-share-toggle" disabled>Share</button>
+        </div>
+
+        <div class="share-menu hidden" id="share-menu">
+          <button class="share-btn" id="btn-share-text">Copy share text</button>
+          <button class="share-btn" id="btn-share-whatsapp">WhatsApp</button>
+          <button class="share-btn" id="btn-share-slack">Copy for Slack</button>
+          <button class="share-btn" id="btn-share-email">Email</button>
+        </div>
+
+        <div class="screenshot-preview-wrap hidden" id="screenshot-preview-wrap">
+          <img class="screenshot-preview" id="screenshot-preview" alt="Screenshot preview" />
+          <div class="screenshot-summary" id="screenshot-summary"></div>
+        </div>
+
+        <p class="hint" id="screenshot-status">
+          Capture a visible or full-page shot to attach with brand context for sharing.
+        </p>
+      </section>
+
+      <p class="status" id="status">Loading page data…</p>
+    </div>
+
+    <!-- ===================== TAB: Website Audit ===================== -->
+    <div class="tab-panel" id="tab-audit">
+
+      <section class="card">
+        <h2 class="section-title">Broken Link Checker</h2>
+        <p class="hint">
+          Scans links and images on the current page only (v1). Full-site crawling
+          across multiple pages is a planned future upgrade.
+        </p>
+        <button class="action-btn primary-btn full-width-btn" id="btn-scan-audit">🔍 Scan This Page</button>
+        <p class="hint" id="audit-status">Click scan to check links on this page.</p>
+      </section>
+
+      <section class="card">
+        <div class="audit-filter-row">
+          <button class="audit-filter-btn active" data-filter="all">All</button>
+          <button class="audit-filter-btn" data-filter="broken">Broken</button>
+          <button class="audit-filter-btn" data-filter="redirect">Redirects</button>
+          <button class="audit-filter-btn" data-filter="working">Working</button>
+        </div>
+        <ul class="audit-list" id="audit-list">
+          <li class="audit-empty">No scan yet — run a scan to see results.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ===================== TAB: Tracking Tags ===================== -->
+    <div class="tab-panel" id="tab-tags">
+
+      <section class="card">
+        <h2 class="section-title">Marketing Tag Detector</h2>
+        <p class="hint">
+          Checks for tracking codes found in this page's scripts. Confirms a tag is
+          installed and loading — not that every event fires correctly.
+        </p>
+        <button class="action-btn primary-btn full-width-btn" id="btn-scan-tags">🏷️ Scan Tracking Tags</button>
+        <p class="hint" id="tags-status">Click scan to detect tracking tags on this page.</p>
+      </section>
+
+      <section class="card">
+        <div class="tags-list" id="tags-list"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
