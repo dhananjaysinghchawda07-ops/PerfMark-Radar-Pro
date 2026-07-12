@@ -61,3 +61,14 @@ To save time for marketers by putting research, audit, and tracking checks in on
 - More sharing options
 - Faster performance
 - More platform support
+
+- ## Screenshots
+
+- <img width="497" height="747" alt="image" src="https://github.com/user-attachments/assets/6b3b810d-a30e-4a3c-875e-d6a7abe0fd1e" />
+<img width="487" height="747" alt="image" src="https://github.com/user-attachments/assets/397f8ccc-aa3e-434c-b2d1-6c4995178845" />
+<img width="485" height="240" alt="image" src="https://github.com/user-attachments/assets/c15aeb44-e47a-4971-b8b9-9469b9e1be3f" />
+<img width="470" height="502" alt="image" src="https://github.com/user-attachments/assets/869b3f67-8090-48af-85df-cb7fefa1dc25" />
+
+
+
+
